@@ -257,6 +257,12 @@ function calcular() {
 }
 
 window.addEventListener("load", () => {
+  setTimeout(() => {
+    mapa.invalidateSize();
+    actualizarDepto();
+  }, 250);
+});
+
+window.addEventListener("resize", () => {
   mapa.invalidateSize();
-  actualizarDepto();
 });

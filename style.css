@@ -329,3 +329,54 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+/* Asegurar que nada se desborde en pantallas pequeñas */
+html, body {
+  overflow-x: hidden;
+}
+
+#mapa {
+  width: 100%;
+  min-height: 250px;
+  height: 270px;
+}
+
+/* Diseño adaptable para celulares y tablets */
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 0 0.75rem;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vehiculos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fila-titulo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .card {
+    padding: 0.9rem;
+  }
+
+  .dos-cols,
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+
+  #mapa {
+    height: 230px;
+  }
+}
