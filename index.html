@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lozada Transport Jr — Prototipo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="pill">Lozada Transport Jr</span>
+      <h1>Optimización de Rutas y Costos</h1>
+      <p>Comparador de vehículos, distancia en mapa y ahorro energético.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Columna izquierda -->
+    <aside class="card">
+      <h2>Datos del traslado</h2>
+
+      <label for="servicio">Servicio</label>
+      <select id="servicio">
+        <option value="urbano">Urbano (Cochabamba)</option>
+        <option value="interdepartamental" selected>Interdepartamental (9 departamentos)</option>
+      </select>
+
+      <div id="cajaDepto">
+        <label for="departamento">Departamento destino</label>
+        <select id="departamento">
+          <option value="Santa Cruz" selected>Santa Cruz</option>
+          <option value="La Paz">La Paz</option>
+          <option value="Oruro">Oruro</option>
+          <option value="Potosí">Potosí</option>
+          <option value="Chuquisaca">Chuquisaca</option>
+          <option value="Tarija">Tarija</option>
+          <option value="Beni">Beni</option>
+          <option value="Pando">Pando</option>
+          <option value="Cochabamba">Cochabamba</option>
+        </select>
+      </div>
+
+      <label for="pesoQ">Carga Q (kg)</label>
+      <input type="number" id="pesoQ" value="6000" min="1" step="50" />
+
+      <div class="dos-cols">
+        <div>
+          <label for="bultos">Bultos</label>
+          <input type="number" id="bultos" value="12" min="1" />
+        </div>
+        <div>
+          <label for="distancia">Distancia (km)</label>
+          <input type="number" id="distancia" value="475" min="0.5" step="0.5" />
+        </div>
+      </div>
+
+      <label for="combustible">Combustible</label>
+      <select id="combustible">
+        <option value="auto">Automático (óptimo)</option>
+        <option value="gnv">GNV (urbano / corto)</option>
+        <option value="gasolina">Gasolina</option>
+        <option value="diesel">Diésel</option>
+      </select>
+
+      <label class="check-fila">
+        <input type="checkbox" id="idaVuelta" />
+        <span>Calcular ida y vuelta (×2 tramos)</span>
+      </label>
+
+      <button id="btnCalcular" class="btn">Calcular ruta óptima</button>
+      <button id="btnLimpiar" class="btn-suave">Limpiar mapa</button>
+
+      <p class="ayuda">
+        En urbano: <strong>clic 1</strong> = Origen · <strong>clic 2</strong> = Destino.
+      </p>
+    </aside>
+
+    <!-- Columna derecha -->
+    <section class="columna">
+      <div class="card">
+        <div class="fila-titulo">
+          <h2>Mapa de ruta</h2>
+          <small id="textoMapa">Origen → Destino automático</small>
+        </div>
+        <div id="mapa"></div>
+      </div>
+
+      <div class="card">
+        <h2>Resultado recomendado</h2>
+        <div id="aviso" class="aviso oculto"></div>
+
+        <div class="kpis">
+          <article class="kpi ganador">
+            <small>Mejor opción (x<sub>i</sub> = 1)</small>
+            <strong id="outVehiculo">-</strong>
+          </article>
+          <article class="kpi">
+            <small>Viajes</small>
+            <strong id="outViajes">-</strong>
+          </article>
+          <article class="kpi">
+            <small>Combustible</small>
+            <strong id="outConsumo">-</strong>
+          </article>
+          <article class="kpi">
+            <small>ETA estimado</small>
+            <strong id="outEta">-</strong>
+          </article>
+          <article class="kpi destacado">
+            <small>Costo total</small>
+            <strong id="outCosto">-</strong>
+          </article>
+        </div>
+
+        <p id="outExplicacion" class="explicacion"></p>
+
+        <div id="tarjetasVehiculos" class="vehiculos-grid"></div>
+
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Vehículo</th>
+                <th>Cap.</th>
+                <th>Viajes</th>
+                <th>x<sub>i</sub></th>
+                <th>Combustible</th>
+                <th>Costo</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTabla"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
